@@ -1,10 +1,10 @@
 {
     "size":  10355493,
-    "version":  "V0.668",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.668-squashfs-sysupgrade.bin",
+    "version":  "V0.669",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.669-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "仪表盘 V0.676：整份 ini 写入前校验必需段与必需键，残缺配置（如 [HD44780] 缺 Rows/Columns/Pins）拒绝写入并返回中文提示，避免 MMDVMHost 启动即崩溃；MMDVM.ini 与 DMRGateway.ini 均覆盖。内置仪表盘 V0.676。",
-    "versionName":  "V0.668",
-    "sha256":  "e6e6104ac0bf9fc680b66ef1b21925dffa0e9ac8890342f59d8e2e71cfd15b2d"
+    "notes":  "固件 V0.669：修复 LuCI / SSH 的 root 默认密码不生效。本固件 busybox 未编译 chpasswd，原 uci-defaults 脚本 `echo root:passw0rd | chpasswd` 首次开机静默失败，root 一直是空密码（LuCI 只能用空密码登录）。改为直接写入 MD5 哈希，并保留「已有密码不覆盖」判断。内置仪表盘 V0.676。",
+    "versionName":  "V0.669",
+    "sha256":  "6faf0527eafbf0f63483287a19d0a8c7f5c51fd336f40ee4257d1857a8c7f0e2"
 }
