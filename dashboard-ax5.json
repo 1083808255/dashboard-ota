@@ -1,8 +1,8 @@
 {
-  "version": "V0.676",
-  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-ax5-V0.676.tar.gz",
-  "sha256": "621d92a7a5ebb30ea797f25885e449b793312faa0359b090305e7514f406fa87",
-  "size": 193249,
-  "notes": "仪表盘 V0.676：整份 ini 写入前校验必需段与必需键，残缺配置（如 HD44780 缺 Rows/Columns/Pins）拒绝写入并返回中文提示，避免 MMDVMHost 启动崩溃",
+  "version": "V0.677",
+  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-ax5-V0.677.tar.gz",
+  "sha256": "8fa954100225222afc925d6f1f21f397ffb5f51bd754bfdf55bdc1afa1c63e72",
+  "size": 194959,
+  "notes": "仪表盘 V0.677：最近通联改为逐条流水（Pi-Star 风格），同一呼号/ID 只保留最新一条；修复列表不刷新与 ucode 运行时崩溃",
   "endpoints": ["auth","basic","calibration","configs","fw","lastheard","lhclear","live","log","luci","ota","page","ports","services","status","system","tg","wifi","xlxhosts"]
 }
