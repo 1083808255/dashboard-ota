@@ -1,10 +1,10 @@
 {
     "size":  10355493,
-    "version":  "V0.671",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.671-squashfs-sysupgrade.bin",
+    "version":  "V0.672",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.672-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "固件 V0.671（HLK-7628N / MT7628，内置仪表盘 V0.677）\n\n一、复位键：长按 10 秒恢复出厂\n- 启用模块第 8 脚 WDT_RST_N（GPIO38）作为复位键。此前该引脚停留在看门狗输出功能，按键无任何反应。\n- 按键行为：\n  - 轻点（\u003c 1 秒）：重启\n  - 按住 1~9 秒：无动作\n  - 按住满 10 秒：恢复出厂设置并自动重启\n- 按住 5 秒时会在系统日志记录一条提示，方便区分。\n\n二、WiFi 强制热点守护\n- 设备启动后持续监测无线状态，只要没有可用的上游 WiFi，就强制开启热点。\n- 热点开启后会持续校验射频是否真的在广播，失败自动重试（最多 3 次），避免出现「界面显示已开启、实际搜不到」的情况。\n- 上游 WiFi 恢复后，按用户的 AP 开关设置自动还原，不会强行关闭用户手动开启的热点。\n\n三、防火墙\n- 转发链默认策略改为全部接受（ACCEPT），避免仪表盘、MMDVM 与外部服务之间的流量被默认规则拦截。\n\n四、刷机说明\n- OTA / breed / sysupgrade：使用 7628-V0.671-squashfs-sysupgrade.bin（0x50000 起）。\n- 编程器直刷：使用 openwrt-ramips-mt76x8-hilink_hlk-7628n-programmer-32MB.bin（整片 32MB，含 uboot/env/factory）。\n- 刷写前请备份原机 flash，刷写后首次启动约 1-2 分钟，勿断电。\n\nSHA256 见 SHA256SUMS。",
-    "versionName":  "V0.671",
-    "sha256":  "1b6dad3e965c6b7cb2fc958ac85f709adc9a03ab85a28d3b9ffef374a009b1e8"
+    "notes":  "固件 V0.672（HLK-7628N / MT7628）\n\n一、复位键：只保留长按 10 秒恢复出厂\n- 启用模块第 8 脚 WDT_RST_N（GPIO38）作为复位键。此前该引脚停留在看门狗输出功能，按键无任何反应。\n- 按键唯一功能：按住满 10 秒，恢复出厂设置。\n- 轻点、短按都不做任何动作，不会误触重启，也不会误清配置，不进 failsafe。\n- 按住满 10 秒即触发，无需松手。\n\n二、继承 V0.671 的改动\n- WiFi 强制热点守护：无可用上游时强制开热点，并校验射频确实在广播。\n- 防火墙转发链默认接受，避免仪表盘与 MMDVM 流量被拦截。\n- 默认热点名称 MMDVM-OpenWrt，开放无密码。\n\n三、刷机说明\n- OTA / breed / sysupgrade：使用 7628-V0.672-squashfs-sysupgrade.bin（0x50000 起）。\n- 编程器直刷：使用 openwrt-ramips-mt76x8-hilink_hlk-7628n-programmer-32MB.bin（整片 32MB）。\n- 刷写前请备份原机 flash，首次启动约 1-2 分钟，勿断电。\n\nSHA256 见 SHA256SUMS。",
+    "versionName":  "V0.672",
+    "sha256":  "726651e3c6de92ce74f0cc44f37ca308ac69e647062b5bb93ea9f7ad39da635e"
 }
