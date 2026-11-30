@@ -1,10 +1,10 @@
 {
-  "version": "V0.670",
-  "versionName": "V0.670",
-  "board": "hilink,hlk-7628n",
-  "target": "ramips/mt76x8",
-  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.670-squashfs-sysupgrade.bin",
-  "sha256": "bf9f7dc743ff0bfdb67dedf03cfaa5d1cc0e7761feff3f90dae090b044d34b20",
-  "size": 10355493,
-  "notes": "固件 V0.670：修复 LuCI / SSH 的 root 默认密码不生效（busybox 未编译 chpasswd，改为直接写入 MD5 哈希，不覆盖已有密码）；通联记录改为逐条流水（Pi-Star 风格），同一呼号/ID 只显示最新一条；修复仪表盘通联列表不刷新与 ucode 运行时崩溃。内置仪表盘 V0.677。"
+    "size":  10355493,
+    "version":  "V0.671",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.671-squashfs-sysupgrade.bin",
+    "board":  "hilink,hlk-7628n",
+    "target":  "ramips/mt76x8",
+    "notes":  "固件 V0.671（HLK-7628N / MT7628，内置仪表盘 V0.677）\n\n一、复位键：长按 10 秒恢复出厂\n- 启用模块第 8 脚 WDT_RST_N（GPIO38）作为复位键。此前该引脚停留在看门狗输出功能，按键无任何反应。\n- 按键行为：\n  - 轻点（\u003c 1 秒）：重启\n  - 按住 1~9 秒：无动作\n  - 按住满 10 秒：恢复出厂设置并自动重启\n- 按住 5 秒时会在系统日志记录一条提示，方便区分。\n\n二、WiFi 强制热点守护\n- 设备启动后持续监测无线状态，只要没有可用的上游 WiFi，就强制开启热点。\n- 热点开启后会持续校验射频是否真的在广播，失败自动重试（最多 3 次），避免出现「界面显示已开启、实际搜不到」的情况。\n- 上游 WiFi 恢复后，按用户的 AP 开关设置自动还原，不会强行关闭用户手动开启的热点。\n\n三、防火墙\n- 转发链默认策略改为全部接受（ACCEPT），避免仪表盘、MMDVM 与外部服务之间的流量被默认规则拦截。\n\n四、刷机说明\n- OTA / breed / sysupgrade：使用 7628-V0.671-squashfs-sysupgrade.bin（0x50000 起）。\n- 编程器直刷：使用 openwrt-ramips-mt76x8-hilink_hlk-7628n-programmer-32MB.bin（整片 32MB，含 uboot/env/factory）。\n- 刷写前请备份原机 flash，刷写后首次启动约 1-2 分钟，勿断电。\n\nSHA256 见 SHA256SUMS。",
+    "versionName":  "V0.671",
+    "sha256":  "1b6dad3e965c6b7cb2fc958ac85f709adc9a03ab85a28d3b9ffef374a009b1e8"
 }
