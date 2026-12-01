@@ -1,10 +1,10 @@
 {
-    "size":  10355493,
-    "version":  "V0.672",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.672-squashfs-sysupgrade.bin",
+    "size":  10421029,
+    "version":  "V0.673",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.673-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "固件 V0.672（HLK-7628N / MT7628）\n\n一、复位键：只保留长按 10 秒恢复出厂\n- 启用模块第 8 脚 WDT_RST_N（GPIO38）作为复位键。此前该引脚停留在看门狗输出功能，按键无任何反应。\n- 按键唯一功能：按住满 10 秒，恢复出厂设置。\n- 轻点、短按都不做任何动作，不会误触重启，也不会误清配置，不进 failsafe。\n- 按住满 10 秒即触发，无需松手。\n\n二、继承 V0.671 的改动\n- WiFi 强制热点守护：无可用上游时强制开热点，并校验射频确实在广播。\n- 防火墙转发链默认接受，避免仪表盘与 MMDVM 流量被拦截。\n- 默认热点名称 MMDVM-OpenWrt，开放无密码。\n\n三、刷机说明\n- OTA / breed / sysupgrade：使用 7628-V0.672-squashfs-sysupgrade.bin（0x50000 起）。\n- 编程器直刷：使用 openwrt-ramips-mt76x8-hilink_hlk-7628n-programmer-32MB.bin（整片 32MB）。\n- 刷写前请备份原机 flash，首次启动约 1-2 分钟，勿断电。\n\nSHA256 见 SHA256SUMS。",
-    "versionName":  "V0.672",
-    "sha256":  "726651e3c6de92ce74f0cc44f37ca308ac69e647062b5bb93ea9f7ad39da635e"
+    "notes":  "固件 V0.673（HLK-7628N / MT7628）\n\n一、WiFi 忘记/重连修复（本轮主要改动）\n- 修复「点忘记网络后不自动连其他已保存 WiFi，必须重启」：\n  忘记当前网络时立即从扫描结果里选最强的一个已保存网络切过去，扫不到则取第一个 2.4G 配置。\n- 修复「忘记后重新添加网络不自动连接，必须重启」：\n  忘记时不再误置「开机无上游」标记，避免守护进程把刚配好的 STA 停用、只能等 5 分钟周期探测。\n- 修复「刚点忘记、紧接着保存新网络」时射频不重建：\n  重载请求拿不到锁时改为排队执行，不再直接丢弃。\n- 修复保存新网络时旧连接仍在导致的误判「已生效」，回滚保护不再被提前清除。\n- 实测：忘记后重新保存，10 秒内自动连上，无需重启模块。\n\n二、开机无上游强制热点\n- 开机 60 秒仍未连上上游 WiFi（4G 不算）时强制打开热点，使用信道 6。\n- 连上上游 WiFi 后按设置里的热点开关状态保持：设为开则保持开，设为关则保持关。\n- 上游再次断开时保持 STA 状态，不再强制开热点，只在每次开机触发一次。\n\n三、继承 V0.672 的改动\n- 复位键：按住满 10 秒恢复出厂设置，轻点/短按无动作。\n- 防火墙转发链默认接受，避免仪表盘与 MMDVM 流量被拦截。\n- 默认热点名称 MMDVM-OpenWrt，开放无密码。\n\n四、刷机说明\n- OTA / breed / sysupgrade：使用 7628-V0.673-squashfs-sysupgrade.bin（0x50000 起）。\n- 编程器直刷：使用 openwrt-ramips-mt76x8-hilink_hlk-7628n-programmer-32MB.bin（整片 32MB）。\n- 刷写前请备份原机 flash，首次启动约 1-2 分钟，勿断电。\n\nSHA256 见 SHA256SUMS。",
+    "versionName":  "V0.673",
+    "sha256":  "00e8d8bca09bbddd8759e9aa97cb5b6bbf286a4cde0a69d9c0d90005e7a3cdef"
 }
