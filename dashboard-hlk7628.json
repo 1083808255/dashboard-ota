@@ -1,8 +1,8 @@
 {
   "version": "V0.679",
   "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-hlk7628-V0.679.tar.gz",
-  "sha256": "ef09d933bcf18bb8d32ae8c621a6d80dd2986671439ddaf7221328949a59c562",
-  "size": 176486,
-  "notes": "修复刷机后通联信息呼号不显示：全量 ID 库同步期间改用镜像自带 DMRIds.dat 生成精简库，仪表盘呼号解析增加 DMRIds.dat 兜底",
-  "endpoints": ["auth","basic","calibration","configs","fw","lastheard","lhclear","live","livecfg","log","luci","ota","page","ports","services","status","system","tg","wifi","xlxhosts"]
+  "sha256": "97a750c4de427e12819e0e1e3ad0cb19510cd22340f67e4477b573c2a9e76f6a",
+  "size": 177537,
+  "notes": "呼号库：首次开机联网后10分钟下载，电台信息页新增版本显示与手动更新",
+  "endpoints": ["auth","basic","calibration","configs","fw","ids","lastheard","lhclear","live","livecfg","log","luci","ota","page","ports","services","status","system","tg","wifi","xlxhosts"]
 }
