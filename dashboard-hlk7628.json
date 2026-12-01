@@ -1,8 +1,8 @@
 {
-  "version": "V0.677",
-  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-hlk7628-V0.677.tar.gz",
-  "sha256": "ccfbe2108d2491839fe96d03d7f98d3e9ddaff0bd13210aa9a81664c5987d78f",
-  "size": 196128,
-  "notes": "仪表盘 V0.677：最近通联改为逐条流水（Pi-Star 风格），同一呼号/ID 只保留最新一条；修复列表不刷新与 ucode 运行时崩溃",
+  "version": "V0.678",
+  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-hlk7628-V0.678.tar.gz",
+  "sha256": "05d342258638939a60bedd60ed5519ec767e7705ac29839c9d2d15636e7062e7",
+  "size": 175614,
+  "notes": "仪表盘更新 V0.678（hlk7628）",
   "endpoints": ["auth","basic","calibration","configs","fw","lastheard","lhclear","live","livecfg","log","luci","ota","page","ports","services","status","system","tg","wifi","xlxhosts"]
 }
