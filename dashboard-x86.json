@@ -1,8 +1,8 @@
 {
-  "version": "V0.677",
-  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.677.tar.gz",
-  "sha256": "42839ff10975ce07e8719c8bc473d15255b3579d12bdd5ac10afeda415217fb6",
-  "size": 178759,
-  "notes": "仪表盘 V0.677：最近通联改为逐条流水（Pi-Star 风格），同一呼号/ID 只保留最新一条；修复列表不刷新与 ucode 运行时崩溃",
+  "version": "V0.678",
+  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.678.tar.gz",
+  "sha256": "aac8bbc98f00915927cb97b17a1fa47562a8b3d163d3be0e10602ead690ecf01",
+  "size": 158471,
+  "notes": "仪表盘更新 V0.678（x86）",
   "endpoints": ["auth","basic","calibration","configs","fw","lastheard","lhclear","live","log","luci","ota","page","ports","services","status","system","tg","xlxhosts"]
 }
