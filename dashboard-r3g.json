@@ -1,8 +1,8 @@
 {
-  "version": "V0.677",
-  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-r3g-V0.677.tar.gz",
-  "sha256": "0ec117bc42c2a7a89d97fc1a4bb1237e8e3cd9ffd0becc95ca73bf516e7ed05e",
-  "size": 178761,
-  "notes": "仪表盘 V0.677：最近通联改为逐条流水（Pi-Star 风格），同一呼号/ID 只保留最新一条；修复列表不刷新与 ucode 运行时崩溃",
+  "version": "V0.678",
+  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-r3g-V0.678.tar.gz",
+  "sha256": "bad45e5cdcc3a97d29bc9f451df6dcc7de76be08d1287f09e1a40613081bd8c4",
+  "size": 158472,
+  "notes": "仪表盘更新 V0.678（r3g）",
   "endpoints": ["auth","basic","calibration","configs","fw","lastheard","lhclear","live","log","luci","ota","page","ports","services","status","system","tg","xlxhosts"]
 }
