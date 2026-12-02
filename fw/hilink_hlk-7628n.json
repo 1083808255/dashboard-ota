@@ -4,7 +4,7 @@
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.681-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "V0.681（HLK-7628N 整机固件，仪表盘版本与固件一致）\n\n1. 手机版「系统操作」按钮重排：第一行「清除 MMDVM 缓存 + 修改密码」，\n   第二行「进入路由配置 + 导出诊断 + 重启设备」，按 6 列网格等宽自适应填满。\n\n2. 沿用 V0.678 全部改动：\n   - 修复「电台信息」页热点板类型、Host 版本、DMR 网关版本显示为空\n     （新增 /usr/bin/mmdvm-boardinfo，开机抓一次启动横幅固化为本次开机常量）\n   - 「电台信息」呼号库改为全球库 / 中文库两行显示\n   - 呼号库一行内版本内容左移 25px、「更新」按钮紧随内容右侧\n\n3. 本版起仪表盘版本号与整机固件版本号一致（均为 V0.681）。\n\n4. 整机 OTA 继续保留呼号库与全部用户配置\n   （dashboard.json / livecfg.json / dashboard-ota.json / MMDVM.ini / DMRGateway.ini）。",
+    "notes":  "V0.681（HLK-7628N）\n\n1. 手机版「系统操作」按钮改为两行：第一行清除缓存、修改密码，第二行路由配置、导出诊断、重启设备，宽度自适应。\n2. 修复「电台信息」热点板类型、Host 版本、DMR 网关版本显示为空。\n3. 呼号库改为全球库、中文库两行显示，「更新」按钮移到内容右侧。\n4. 本版起仪表盘版本与固件版本一致。",
     "versionName":  "V0.681",
     "sha256":  "9180e26cb6d5f0b56380bb936ddc9cd5a300531fae99073cfa4f670d61940760"
 }
