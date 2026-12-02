@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.677",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.677-squashfs-sysupgrade.bin",
+    "version":  "V0.678",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.678-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "V0.677（HLK-7628N 整机固件）\n\n1. 首次开机呼号库下载改为「等互联网真正可用 + 10 分钟」后执行：\n   新增 /usr/bin/mmdvm-net-wait（有默认路由且能 ping 通 223.5.5.5 才算联网，最多等 30 分钟），\n   mmdvm-ids / mmdvm-bg4esi / mmdvm-radiowo 在联网后分别等 600/660/690 秒再 nice -n 19 同步。\n   修复原 20/80/90 秒固定延时在 WiFi/DHCP 未就绪时必然全部失败的问题；失败不重试，交给每日 cron。\n\n2. 电台信息页新增呼号库版本显示与「更新」按钮：\n   新增 /api/ids 接口，GET 返回四份呼号库（dashboard_ids.cache / DMRIds.lite / bg4esi.csv / radiowo_user.csv）\n   的 exists/size/mtime 与 running 状态；POST 后台串行执行 bg4esi → radiowo → ids。\n\n3. 内置仪表盘 V0.679：api.uc 173,133 字节，含 /api/ids 与 DMRIds.dat 兜底（刷机窗口也能显示呼号）。\n\n4. 整机 OTA 继续保留呼号库与全部用户配置（dashboard.json / livecfg.json / dashboard-ota.json / MMDVM.ini / DMRGateway.ini）。",
-    "versionName":  "V0.677",
-    "sha256":  "c919af14e96b30372f7487ae3b8fc061623f7d41eb53826d1e64aadb591fc5eb"
+    "notes":  "V0.678（HLK-7628N 整机固件）\n\n1. 修复「电台信息」页热点板类型、Host 版本、DMR 网关版本显示为空：\n   这三项只在 MMDVMHost 启动瞬间打印一次，且只进 logd 环形缓冲、不写日志文件，\n   D 级日志几分钟就把横幅冲出，后端每次 grep 日志必然拿空。\n   新增 /usr/bin/mmdvm-boardinfo，由 mmdvmhost.init 启动后立即后台抓取横幅\n   （Host 版本、板型型号与固件），网关版本抓不到时退回二进制内嵌构建日期，\n   结果写入 /tmp/dashboard_boardinfo.json 作为本次开机常量；接口只在缺失时兜底解析。\n\n2. 手机版「系统信息」：清除 MMDVM 缓存与修改密码改为同排显示。\n\n3. 「电台信息」呼号库改为两行显示（全球库 / 中文库各一行），\n   一行内版本内容左移 25px、「更新」按钮紧随内容右侧。\n\n4. 内置仪表盘 V0.680（api.uc 171,861 字节）。\n\n5. 整机 OTA 继续保留呼号库与全部用户配置\n   （dashboard.json / livecfg.json / dashboard-ota.json / MMDVM.ini / DMRGateway.ini）。",
+    "versionName":  "V0.678",
+    "sha256":  "3c6fa96380d78080d74b143ce23f7ece9b975f5ca801e688cdf3d9723d639a26"
 }
