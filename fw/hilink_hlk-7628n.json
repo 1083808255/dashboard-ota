@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.681",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.681-squashfs-sysupgrade.bin",
+    "version":  "V0.682",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.682-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "V0.681（HLK-7628N）\n\n1. 手机版「系统操作」按钮改为两行：第一行清除缓存、修改密码，第二行路由配置、导出诊断、重启设备，宽度自适应。\n2. 修复「电台信息」热点板类型、Host 版本、DMR 网关版本显示为空。\n3. 呼号库改为全球库、中文库两行显示，「更新」按钮移到内容右侧。\n4. 本版起仪表盘版本与固件版本一致。",
-    "versionName":  "V0.681",
-    "sha256":  "9180e26cb6d5f0b56380bb936ddc9cd5a300531fae99073cfa4f670d61940760"
+    "notes":  "V0.682（HLK-7628N）\n\n1. DMR 网关「服务器名称」新增 6 个预设：BrandMeister 2503 / 2081 / 2721、CDN8600 / CDN8601 / CDN8602，选中后自动填好主机地址。",
+    "versionName":  "V0.682",
+    "sha256":  "3399525163d9eec43fcf5158f8e6a0acc861149e9e4cb43a258df50b1a301b86"
 }
