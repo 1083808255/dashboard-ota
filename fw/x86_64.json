@@ -1,9 +1,9 @@
 {
-    "version":  "V0.661",
-    "versionName":  "V0.661",
+    "version":  "V0.663",
+    "versionName":  "V0.663",
     "target":  "x86/64",
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz",
-    "sha256":  "ab2d5d86619b6480083db7a4e4b9c9fae52addba1a618aa9c6b8a4f72f24e0cc",
-    "size":  19913329,
-    "notes":  "x86/64 整机固件 V0.661：修复开机时钟回拨导致通联记录 / 实时通联为空；修正 bc-guard 字节码识别；内置 LuCI 与仪表盘 V0.679。"
+    "sha256":  "54f4e40886ae04635e2f063db45d8b9303ff3075fce62ca28369922e97b0d2d3",
+    "size":  19917168,
+    "notes":  "x86/64 整机固件 V0.663：公共功能对齐 7628（呼号库 /api/ids、ini 批写、net-wait 与开机联网等待）；手机版呼号库布局与 7628 一致；内置 LuCI 与仪表盘 V0.680。"
 }
