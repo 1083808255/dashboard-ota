@@ -1,8 +1,8 @@
 {
-  "version": "V0.678",
-  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.678.tar.gz",
-  "sha256": "aac8bbc98f00915927cb97b17a1fa47562a8b3d163d3be0e10602ead690ecf01",
-  "size": 158471,
-  "notes": "仪表盘更新 V0.678（x86）",
+  "version": "V0.679",
+  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.679.tar.gz",
+  "sha256": "f3d91e97dfd9650322baad4b0805764fe9f96dad407a4c4c5fb8f9d08ce0c995",
+  "size": 168995,
+  "notes": "仪表盘更新 V0.679（x86）：修复开机时钟回拨导致通联记录 / 实时通联卡死；修正 bc-guard 字节码识别",
   "endpoints": ["auth","basic","calibration","configs","fw","lastheard","lhclear","live","log","luci","ota","page","ports","services","status","system","tg","xlxhosts"]
 }
