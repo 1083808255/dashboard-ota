@@ -1,9 +1,9 @@
 {
-    "version":  "V0.660",
-    "versionName":  "V0.660",
+    "version":  "V0.661",
+    "versionName":  "V0.661",
     "target":  "x86/64",
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz",
-    "sha256":  "4555a5ec8c68816833513de8cb0102894caee286f1c82bc354515201a816d4c2",
-    "size":  19913357,
-    "notes":  "x86/64 整机固件 V0.660 修复版（2026-12-03）：修复开机时钟回拨导致通联记录 / 实时通联为空；修正 bc-guard 字节码识别；内置 LuCI。"
+    "sha256":  "ab2d5d86619b6480083db7a4e4b9c9fae52addba1a618aa9c6b8a4f72f24e0cc",
+    "size":  19913329,
+    "notes":  "x86/64 整机固件 V0.661：修复开机时钟回拨导致通联记录 / 实时通联为空；修正 bc-guard 字节码识别；内置 LuCI 与仪表盘 V0.679。"
 }
