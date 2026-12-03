@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.682",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.682-squashfs-sysupgrade.bin",
+    "version":  "V0.683",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.683-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "V0.682（HLK-7628N）\n\n1. DMR 网关「服务器名称」新增 6 个预设：BrandMeister 2503 / 2081 / 2721、CDN8600 / CDN8601 / CDN8602，选中后自动填好主机地址。",
-    "versionName":  "V0.682",
-    "sha256":  "3399525163d9eec43fcf5158f8e6a0acc861149e9e4cb43a258df50b1a301b86"
+    "notes":  "1. 手机版电台信息呼号库的更新状态改到下方单独一行显示，版本与状态文字更小",
+    "versionName":  "V0.683",
+    "sha256":  "07bf6684e55c9699c91d55078d150e5dfa9b89efa77d2a88c6d052baf52f3d0a"
 }
