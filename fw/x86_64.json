@@ -1,9 +1,9 @@
 {
-    "version":  "V0.664",
-    "versionName":  "V0.664",
+    "version":  "V0.666",
+    "versionName":  "V0.666",
     "target":  "x86/64",
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz",
-    "sha256":  "880aeeaee8c684e473f890acfa20bcf1fcd2351e177e55b5688ba59a7898c662",
-    "size":  19917177,
-    "notes":  "x86/64 整机固件 V0.664：手机版电台信息呼号库「更新中」改为版本下方独立一行显示，版本与状态字号缩小；内置 LuCI 与仪表盘 V0.681。"
+    "sha256":  "8535d96328f2ddb024d9516a420a8e9a8f3842ac12a66f440ea2c94603020251",
+    "size":  19917195,
+    "notes":  "x86/64 整机固件 V0.666：收听/发射卡片外圈光晕改为固定显示，不跟随音量变化；音量仅体现为底部泛光高度，泛光颜色加深、渐变距离缩短；内置 LuCI 与仪表盘 V0.683。"
 }
