@@ -1,9 +1,9 @@
 {
-    "size":  16414010,
     "version":  "V0.660",
     "versionName":  "V0.660",
-    "sha256":  "e6e6954eac620324ab67a8bd22125c0068ae6d1aa83edf804e63ea0b2a309965",
-    "notes":  "x86/64 鏁存満鍥轰欢 V0.660 淇鐗堬細鍐呯疆 dmrstream 瀹炴椂璇煶 + V0.661 浠〃鐩橈紙杩愯鏃?api 闈欐€佺紦瀛橈級",
     "target":  "x86/64",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz"
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz",
+    "sha256":  "4555a5ec8c68816833513de8cb0102894caee286f1c82bc354515201a816d4c2",
+    "size":  19913357,
+    "notes":  "x86/64 整机固件 V0.660 修复版（2026-12-03）：修复开机时钟回拨导致通联记录 / 实时通联为空；修正 bc-guard 字节码识别；内置 LuCI。"
 }
