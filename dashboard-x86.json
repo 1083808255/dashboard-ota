@@ -1,9 +1,9 @@
 {
-    "version":  "V0.680",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.680.tar.gz",
-    "sha256":  "22490ac7d4edce25f598838438e239016da1d1dadf77142d63646c097b6204d8",
-    "size":  170585,
-    "notes":  "仪表盘更新 V0.680（x86）：新增呼号库版本显示与手动更新（/api/ids），手机版呼号库布局对齐 7628；配置保存改为批量写入。",
+    "version":  "V0.681",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.681.tar.gz",
+    "sha256":  "d82a982af451fb9c1d38f33fd1fd29e60ff509acc0a1f2345a0b107e4cf6e919",
+    "size":  170673,
+    "notes":  "仪表盘更新 V0.681（x86）：手机版呼号库「更新中」改为版本下方独立一行显示，版本与状态字号缩小至 12px；电脑版布局不变。",
     "endpoints":  [
                       "auth",
                       "basic",
