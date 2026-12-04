@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.685",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.685-squashfs-sysupgrade.bin",
+    "version":  "V0.686",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.686-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "1. 整机 OTA 安装阶段增加内存保护：刷写前再停一次 MMDVMHost 与 DMRGateway，刷写失败自动拉起\n2. 解决下载完成后、安装时可用内存只剩十余 MB 时写 10.4MB 镜像可能失败的问题\n3. 呼号库方案保持不变（中文库 + 全球 cache），无配置变化",
-    "versionName":  "V0.685",
-    "sha256":  "012fb07a671bfb69693e5ea4104146def9ae1eb6f117ad8e3e6cfd545edba7c0"
+    "notes":  "1. 修复仪表盘实时页间歇卡顿：新呼号反查 ID 不再全库扫描，单条响应由约 10 秒降到毫秒级\n2. 呼号库新增呼号索引文件，随固件升级保留，无需重新下载\n3. 呼号库方案与配置不变",
+    "versionName":  "V0.686",
+    "sha256":  "4c02f7ef6d93528e4c3566a23c849cdd66a557af1a2251c7be01487bb694f767"
 }
