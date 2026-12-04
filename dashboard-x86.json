@@ -1,9 +1,9 @@
 {
-    "version":  "V0.683",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.683.tar.gz",
-    "sha256":  "9866bd860e279e4113438852f7112a982b8406196352fa5195dcb36345c3ccdb",
-    "size":  170689,
-    "notes":  "仪表盘更新 V0.683（x86）：收听/发射卡片外圈光晕改为固定显示，不跟随音量变化；音量仅体现为底部泛光高度，泛光颜色加深、渐变距离缩短。",
+    "version":  "V0.684",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/dashboard-x86-V0.684.tar.gz",
+    "sha256":  "9cffe084927553a7a62ae92deba9cf58ee78d6b454bea79ad9303232c3c0e1ee",
+    "size":  170770,
+    "notes":  "仪表盘更新 V0.684（x86）：手机版「系统操作」卡片布局对齐 7628，采用 6 列网格，第一行「清除缓存 + 修改密码」，第二行「路由配置 + 导出诊断 + 重启设备」；移除 x86 独有的重启按钮放大规则。",
     "endpoints":  [
                       "auth",
                       "basic",
