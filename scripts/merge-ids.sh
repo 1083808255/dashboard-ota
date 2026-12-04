@@ -7,6 +7,7 @@
 # 输出：
 #   out/ids-full.csv  全量库：四库并集，按 ID 去重，优先级 BH4GYL > ESI > radiowo > 全球
 #   out/ids-7628.csv  精简库：只保留 46/86 开头（中文）
+#   out/dashboard_ids.cache  全球 ID<TAB>呼号 缓存（供设备直接查询）
 #   out/ids.json      清单：条数/大小/sha256/源文件日期
 set -euo pipefail
 
@@ -95,12 +96,16 @@ echo "== 全球库（radioid 全量，原样 7 列） =="
 echo "== 7628 精简库（中文库里的 ID<TAB>呼号，供硬件屏和窄带宽设备） =="
 awk -F, 'NR > 1 && $1 ~ /^(46|86)/ { print $1 "\t" $2 }' "$OUT/ids-cn.csv" > "$OUT/ids-7628.lite"
 
+echo "== 全球 ID→呼号缓存（设备端直接查询，替代本地 awk 转换） =="
+awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $1 "\t" $2 }' "$OUT/ids-world.csv" > "$OUT/dashboard_ids.cache"
+
 # 数量校验：防止源站改版/返回错误页导致空库
 cn_lines=$(wc -l < "$OUT/ids-cn.csv")
 world_lines=$(wc -l < "$OUT/ids-world.csv")
 lite_lines=$(wc -l < "$OUT/ids-7628.lite")
-if [ "$world_lines" -lt 100000 ] || [ "$cn_lines" -lt 10000 ] || [ "$lite_lines" -lt 10000 ]; then
-	echo "合并结果异常：cn=$cn_lines world=$world_lines lite=$lite_lines" >&2
+cache_lines=$(wc -l < "$OUT/dashboard_ids.cache")
+if [ "$world_lines" -lt 100000 ] || [ "$cn_lines" -lt 10000 ] || [ "$lite_lines" -lt 10000 ] || [ "$cache_lines" -lt 100000 ]; then
+	echo "合并结果异常：cn=$cn_lines world=$world_lines lite=$lite_lines cache=$cache_lines" >&2
 	exit 1
 fi
 
@@ -109,9 +114,11 @@ VERSION=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 CN_BYTES=$(wc -c < "$OUT/ids-cn.csv")
 WORLD_BYTES=$(wc -c < "$OUT/ids-world.csv")
 LITE_BYTES=$(wc -c < "$OUT/ids-7628.lite")
+CACHE_BYTES=$(wc -c < "$OUT/dashboard_ids.cache")
 CN_SHA=$(sha256sum "$OUT/ids-cn.csv" | awk '{print $1}')
 WORLD_SHA=$(sha256sum "$OUT/ids-world.csv" | awk '{print $1}')
 LITE_SHA=$(sha256sum "$OUT/ids-7628.lite" | awk '{print $1}')
+CACHE_SHA=$(sha256sum "$OUT/dashboard_ids.cache" | awk '{print $1}')
 cat > "$OUT/ids.json" <<EOF
 {
   "version": "$VERSION",
@@ -119,6 +126,7 @@ cat > "$OUT/ids.json" <<EOF
   "cn": { "file": "ids-cn.csv", "lines": $cn_lines, "bytes": $CN_BYTES, "sha256": "$CN_SHA" },
   "world": { "file": "ids-world.csv", "lines": $world_lines, "bytes": $WORLD_BYTES, "sha256": "$WORLD_SHA" },
   "lite": { "file": "ids-7628.lite", "lines": $lite_lines, "bytes": $LITE_BYTES, "sha256": "$LITE_SHA" },
+  "cache": { "file": "dashboard_ids.cache", "lines": $cache_lines, "bytes": $CACHE_BYTES, "sha256": "$CACHE_SHA" },
   "sources": {
     "radioid": "https://database.radioid.net/static/user.csv",
     "radiowo": "https://www.radiowo.com/id_library/user.csv",
@@ -128,7 +136,8 @@ cat > "$OUT/ids.json" <<EOF
 }
 EOF
 
-echo "完成：cn=$((cn_lines - 1)) 条 / $CN_BYTES 字节，world=$((world_lines - 1)) 条 / $WORLD_BYTES 字节，lite=$lite_lines 条 / $LITE_BYTES 字节"
+echo "完成：cn=$((cn_lines - 1)) 条 / $CN_BYTES 字节，world=$((world_lines - 1)) 条 / $WORLD_BYTES 字节，lite=$lite_lines 条 / $LITE_BYTES 字节，cache=$cache_lines 条 / $CACHE_BYTES 字节"
 echo "中文库 sha256: $CN_SHA"
 echo "全球库 sha256: $WORLD_SHA"
 echo "7628 库 sha256: $LITE_SHA"
+echo "全球缓存 sha256: $CACHE_SHA"
