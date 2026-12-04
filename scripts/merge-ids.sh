@@ -4,11 +4,11 @@
 #   2. radiowo user.csv（86 段中文地址）
 #   3. ESI/ytqkl stripped.zip（46 段中文地址）
 #   4. BH4GYL DM9100 导出（Gitee，文件名含日期，自动取最新）
-# 输出：
-#   out/ids-cn.csv  中文库：46/86/454/455/100 并集，按 ID 去重，优先级 BH4GYL > ESI > radiowo
-#   out/ids-world.csv  全球库（radioid 全量）
-#   out/dashboard_ids.cache  全球 ID<TAB>呼号 缓存（供设备直接查询）
-#   out/ids.json      清单：条数/大小/sha256/源文件日期
+# 输出（只生成三个库文件 + 一个清单）：
+#   out/ids-cn.csv  中文库：46/86/454/455/100 并集，按 ID 去重，优先级 BH4GYL > ESI > radiowo（x86/7628 共用）
+#   out/ids-world.csv  全球库 7 列（含境外地址，x86 使用）
+#   out/dashboard_ids.cache  全球 ID<TAB>呼号（7628 使用）
+#   out/ids.json      清单：条数/大小/sha256/源文件日期（非库文件）
 set -euo pipefail
 
 WORK="${WORK:-$(pwd)}"
