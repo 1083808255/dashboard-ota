@@ -28,5 +28,5 @@ jobs:
         run: |
           gh release view ids-latest >/dev/null 2>&1 || \
             gh release create ids-latest --title "呼号库（自动合并）" \
-              --notes "由 ids-merge 工作流每日自动更新，只含三个库文件：ids-cn.csv（中文库，x86/7628 共用）、ids-world.csv（全球 7 列，x86 使用）、dashboard_ids.cache（ID→呼号，7628 使用）；ids.json 为清单"
-          gh release upload ids-latest out/ids-cn.csv out/ids-world.csv out/dashboard_ids.cache out/ids.json --clobber
+              --notes "由 ids-merge 工作流每日自动更新，只含四个库文件：ids-cn.csv（中文库，x86/7628 共用）、ids-world.csv（全球 7 列，x86 使用）、dashboard_ids.cache（ID→呼号，7628 使用）、dashboard_ids_by_call（呼号→ID，按呼号排序供二分）；ids.json 为清单"
+          gh release upload ids-latest out/ids-cn.csv out/ids-world.csv out/dashboard_ids.cache out/dashboard_ids_by_call out/ids.json --clobber
