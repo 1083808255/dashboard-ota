@@ -1,0 +1,32 @@
+name: ids-merge
+
+on:
+  schedule:
+    - cron: '20 18 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ids-merge
+  cancel-in-progress: true
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 合并呼号库
+        run: bash scripts/merge-ids.sh
+
+      - name: 发布到 ids-latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view ids-latest >/dev/null 2>&1 || \
+            gh release create ids-latest --title "呼号库（自动合并）" \
+              --notes "由 ids-merge 工作流每日自动更新：ids-cn.csv 中文库、ids-world.csv 全球库、ids-7628.lite 精简库、ids.json 清单"
+          gh release upload ids-latest out/ids-cn.csv out/ids-world.csv out/ids-7628.lite out/ids.json --clobber
