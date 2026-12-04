@@ -1,4 +1,4 @@
-name: ids-merge
+﻿name: ids-merge
 
 on:
   schedule:
@@ -28,5 +28,5 @@ jobs:
         run: |
           gh release view ids-latest >/dev/null 2>&1 || \
             gh release create ids-latest --title "呼号库（自动合并）" \
-              --notes "由 ids-merge 工作流每日自动更新：ids-cn.csv 中文库、ids-world.csv 全球库、ids-7628.lite 精简库、dashboard_ids.cache 全球 ID→呼号缓存、ids.json 清单"
-          gh release upload ids-latest out/ids-cn.csv out/ids-world.csv out/ids-7628.lite out/dashboard_ids.cache out/ids.json --clobber
+              --notes "由 ids-merge 工作流每日自动更新：ids-cn.csv 中文库、ids-world.csv 全球库、dashboard_ids.cache 全球 ID→呼号缓存、ids.json 清单"
+          gh release upload ids-latest out/ids-cn.csv out/ids-world.csv out/dashboard_ids.cache out/ids.json --clobber
