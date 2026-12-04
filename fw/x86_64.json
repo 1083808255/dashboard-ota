@@ -1,9 +1,9 @@
 {
-    "version":  "V0.667",
-    "versionName":  "V0.667",
+    "version":  "V0.668",
+    "versionName":  "V0.668",
     "target":  "x86/64",
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz",
-    "sha256":  "83c18b3aa94c3df5bb648f59c86d2cc0ae32f7b05e3a92052f3d21bdd2e7b1d1",
-    "size":  19917283,
-    "notes":  "x86/64 整机固件 V0.667：手机版「系统操作」卡片布局对齐 7628（6 列网格：清除缓存 + 修改密码 / 路由配置 + 导出诊断 + 重启设备），移除 x86 独有的重启按钮放大规则；内置 LuCI 与仪表盘 V0.684。"
+    "sha256":  "66fa877923c8edcc371dda195a97b421a5496e0d3be15bc56956786a52fb0714",
+    "size":  19917420,
+    "notes":  "x86/64 整机固件 V0.668：呼号库切换为中文库 ids-cn.csv + 全球库 ids-world.csv（境外呼号显示城市/省份/国家），每日按清单只下载变化的库，lite 由全球库生成；内置 LuCI 与仪表盘 V0.685。"
 }
