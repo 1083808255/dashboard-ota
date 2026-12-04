@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.684",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.684-squashfs-sysupgrade.bin",
+    "version":  "V0.685",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.685-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "1. 呼号库改为每天自动下载预合并库：中文库（含地址）与全球库各一份，不再每小时生成精简库\n2. 中文呼号查询统一显示所在城市与省份，覆盖 46/86/454/455/100 号段\n3. 整机升级保留两份呼号库，升级后无需重新下载",
-    "versionName":  "V0.684",
-    "sha256":  "94f6d530475aab4a2f768a385aa924800d5335930c798731ddb373e359655bef"
+    "notes":  "1. 整机 OTA 安装阶段增加内存保护：刷写前再停一次 MMDVMHost 与 DMRGateway，刷写失败自动拉起\n2. 解决下载完成后、安装时可用内存只剩十余 MB 时写 10.4MB 镜像可能失败的问题\n3. 呼号库方案保持不变（中文库 + 全球 cache），无配置变化",
+    "versionName":  "V0.685",
+    "sha256":  "012fb07a671bfb69693e5ea4104146def9ae1eb6f117ad8e3e6cfd545edba7c0"
 }
