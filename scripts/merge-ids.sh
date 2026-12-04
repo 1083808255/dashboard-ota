@@ -8,6 +8,7 @@
 #   out/ids-cn.csv  中文库：46/86/454/455/100 并集，按 ID 去重，优先级 BH4GYL > ESI > radiowo（x86/7628 共用）
 #   out/ids-world.csv  全球库 7 列（含境外地址，x86 使用）
 #   out/dashboard_ids.cache  全球 ID<TAB>呼号（7628 使用）
+#   out/dashboard_ids_by_call  全球 呼号<TAB>ID，按呼号字节序排序（7628 反查用）
 #   out/ids.json      清单：条数/大小/sha256/源文件日期（非库文件）
 set -euo pipefail
 
@@ -110,12 +111,27 @@ echo "== 全球库（radioid 全量，原样 7 列） =="
 echo "== 全球 ID→呼号缓存（设备端直接查询） =="
 awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $1 "\t" $2 }' "$OUT/ids-world.csv" > "$OUT/dashboard_ids.cache"
 
+# 呼号→ID 反查索引：设备端 idFor() 需要「呼号找 ID」，但 cache 是按 ID 排序的，
+# 呼号列完全乱序，只能整库 awk 扫描（7628 单核 10 秒，占满 CPU 且接口超时）。
+# 这里额外出一份按呼号字节序排序的文件，设备端用二分查找，单次毫秒级。
+# 排序规则必须与设备端比较函数一致：LC_ALL=C（纯字节序），呼号升序，同呼号按 ID 数值升序，
+# 二分命中第一个即最小 ID。
+echo "== 呼号→ID 索引（按呼号排序，设备端二分） =="
+LC_ALL=C awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $2 "\t" $1 }' "$OUT/ids-world.csv" \
+	| LC_ALL=C sort -t "$(printf '\t')" -k1,1 -k2,2n > "$OUT/dashboard_ids_by_call"
+
 # 数量校验：防止源站改版/返回错误页导致空库
 cn_lines=$(wc -l < "$OUT/ids-cn.csv")
 world_lines=$(wc -l < "$OUT/ids-world.csv")
 cache_lines=$(wc -l < "$OUT/dashboard_ids.cache")
-if [ "$world_lines" -lt 100000 ] || [ "$cn_lines" -lt 10000 ] || [ "$cache_lines" -lt 100000 ]; then
-	echo "合并结果异常：cn=$cn_lines world=$world_lines cache=$cache_lines" >&2
+bycall_lines=$(wc -l < "$OUT/dashboard_ids_by_call")
+if [ "$world_lines" -lt 100000 ] || [ "$cn_lines" -lt 10000 ] || [ "$cache_lines" -lt 100000 ] || [ "$bycall_lines" -lt 100000 ]; then
+	echo "合并结果异常：cn=$cn_lines world=$world_lines cache=$cache_lines bycall=$bycall_lines" >&2
+	exit 1
+fi
+# 索引必须与 cache 行数一致，否则说明排序或转义出错
+if [ "$bycall_lines" -ne "$cache_lines" ]; then
+	echo "索引行数不一致：cache=$cache_lines bycall=$bycall_lines" >&2
 	exit 1
 fi
 
@@ -124,9 +140,11 @@ VERSION=$(date -u +%Y-%m-%dT%H:%M:%SZ)
 CN_BYTES=$(wc -c < "$OUT/ids-cn.csv")
 WORLD_BYTES=$(wc -c < "$OUT/ids-world.csv")
 CACHE_BYTES=$(wc -c < "$OUT/dashboard_ids.cache")
+BYCALL_BYTES=$(wc -c < "$OUT/dashboard_ids_by_call")
 CN_SHA=$(sha256sum "$OUT/ids-cn.csv" | awk '{print $1}')
 WORLD_SHA=$(sha256sum "$OUT/ids-world.csv" | awk '{print $1}')
 CACHE_SHA=$(sha256sum "$OUT/dashboard_ids.cache" | awk '{print $1}')
+BYCALL_SHA=$(sha256sum "$OUT/dashboard_ids_by_call" | awk '{print $1}')
 cat > "$OUT/ids.json" <<EOF
 {
   "version": "$VERSION",
@@ -134,6 +152,7 @@ cat > "$OUT/ids.json" <<EOF
   "cn": { "file": "ids-cn.csv", "lines": $cn_lines, "bytes": $CN_BYTES, "sha256": "$CN_SHA" },
   "world": { "file": "ids-world.csv", "lines": $world_lines, "bytes": $WORLD_BYTES, "sha256": "$WORLD_SHA" },
   "cache": { "file": "dashboard_ids.cache", "lines": $cache_lines, "bytes": $CACHE_BYTES, "sha256": "$CACHE_SHA" },
+  "bycall": { "file": "dashboard_ids_by_call", "lines": $bycall_lines, "bytes": $BYCALL_BYTES, "sha256": "$BYCALL_SHA" },
   "sources": {
     "radioid": "https://database.radioid.net/static/user.csv",
     "radiowo": "https://www.radiowo.com/id_library/user.csv",
@@ -143,7 +162,8 @@ cat > "$OUT/ids.json" <<EOF
 }
 EOF
 
-echo "完成：cn=$((cn_lines - 1)) 条 / $CN_BYTES 字节，world=$((world_lines - 1)) 条 / $WORLD_BYTES 字节，cache=$cache_lines 条 / $CACHE_BYTES 字节"
+echo "完成：cn=$((cn_lines - 1)) 条 / $CN_BYTES 字节，world=$((world_lines - 1)) 条 / $WORLD_BYTES 字节，cache=$cache_lines 条 / $CACHE_BYTES 字节，bycall=$bycall_lines 条 / $BYCALL_BYTES 字节"
 echo "中文库 sha256: $CN_SHA"
 echo "全球库 sha256: $WORLD_SHA"
 echo "全球缓存 sha256: $CACHE_SHA"
+echo "呼号索引 sha256: $BYCALL_SHA"
