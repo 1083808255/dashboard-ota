@@ -6,7 +6,7 @@
 #   4. BH4GYL DM9100 导出（Gitee，文件名含日期，自动取最新）
 # 输出：
 #   out/ids-full.csv  全量库：四库并集，按 ID 去重，优先级 BH4GYL > ESI > radiowo > 全球
-#   out/ids-7628.csv  精简库：只保留 46/86 开头（中文）
+#   out/ids-7628.csv  精简库：只保留 46/86/454/455 开头（含港澳台）
 #   out/dashboard_ids.cache  全球 ID<TAB>呼号 缓存（供设备直接查询）
 #   out/ids.json      清单：条数/大小/sha256/源文件日期
 set -euo pipefail
@@ -93,8 +93,8 @@ echo "== 全球库（radioid 全量，原样 7 列） =="
 	cat "$SRC/global.7.csv"
 } > "$OUT/ids-world.csv"
 
-echo "== 7628 精简库（中文库里的 ID<TAB>呼号，供硬件屏和窄带宽设备） =="
-awk -F, 'NR > 1 && $1 ~ /^(46|86)/ { print $1 "\t" $2 }' "$OUT/ids-cn.csv" > "$OUT/ids-7628.lite"
+echo "== 7628 精简库（46/86/454/455 的 ID<TAB>呼号，含港澳台，供硬件屏和窄带宽设备） =="
+awk -F, 'NR > 1 && $1 ~ /^(46|86|454|455)/ { print $1 "\t" $2 }' "$OUT/ids-cn.csv" > "$OUT/ids-7628.lite"
 
 echo "== 全球 ID→呼号缓存（设备端直接查询，替代本地 awk 转换） =="
 awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $1 "\t" $2 }' "$OUT/ids-world.csv" > "$OUT/dashboard_ids.cache"
