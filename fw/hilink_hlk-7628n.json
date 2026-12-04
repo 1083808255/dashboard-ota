@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.686",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.686-squashfs-sysupgrade.bin",
+    "version":  "V0.687",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.687-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "1. 修复仪表盘实时页间歇卡顿：新呼号反查 ID 不再全库扫描，单条响应由约 10 秒降到毫秒级\n2. 呼号库新增呼号索引文件，随固件升级保留，无需重新下载\n3. 呼号库方案与配置不变",
-    "versionName":  "V0.686",
-    "sha256":  "4c02f7ef6d93528e4c3566a23c849cdd66a557af1a2251c7be01487bb694f767"
+    "notes":  "1. 修复整机升级后呼号库中文数据与呼号索引丢失的问题，升级后不再需要重新下载\n2. 仪表盘实时页保持毫秒级响应\n3. 呼号库方案与配置不变",
+    "versionName":  "V0.687",
+    "sha256":  "d10cf0614608574cdad56c274b7b81a27e6997b28a57dc6e83d306786b1b63ad"
 }
