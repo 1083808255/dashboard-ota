@@ -1,9 +1,9 @@
 {
-    "version":  "V0.666",
-    "versionName":  "V0.666",
+    "version":  "V0.667",
+    "versionName":  "V0.667",
     "target":  "x86/64",
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/openwrt-x86-64-generic-squashfs-combined.img.gz",
-    "sha256":  "8535d96328f2ddb024d9516a420a8e9a8f3842ac12a66f440ea2c94603020251",
-    "size":  19917195,
-    "notes":  "x86/64 整机固件 V0.666：收听/发射卡片外圈光晕改为固定显示，不跟随音量变化；音量仅体现为底部泛光高度，泛光颜色加深、渐变距离缩短；内置 LuCI 与仪表盘 V0.683。"
+    "sha256":  "83c18b3aa94c3df5bb648f59c86d2cc0ae32f7b05e3a92052f3d21bdd2e7b1d1",
+    "size":  19917283,
+    "notes":  "x86/64 整机固件 V0.667：手机版「系统操作」卡片布局对齐 7628（6 列网格：清除缓存 + 修改密码 / 路由配置 + 导出诊断 + 重启设备），移除 x86 独有的重启按钮放大规则；内置 LuCI 与仪表盘 V0.684。"
 }
