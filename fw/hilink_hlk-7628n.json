@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.688",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.688-squashfs-sysupgrade.bin",
+    "version":  "V0.689",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.689-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "1. 实时通联先显示 ID，呼号随后自动补全，不用再等\n2. 实时页与通联记录接口响应更快，CPU 占用明显下降\n3. 刚结束的通话保留时间由 8 秒改为 3 秒\n4. 呼号库方案与配置不变",
-    "versionName":  "V0.688",
-    "sha256":  "cd6d2484e3a87b155820438bff4503633a1e953d68b22f1db8f7a7fa5429d59e"
+    "notes":  "1. 实时通联与通联记录加入过渡动画，呼号补全时高亮提示\n2. 修复后台补查呼号从不执行的问题，未命中呼号能自动补上\n3. 修复补查成功后通联记录仍显示空呼号的问题",
+    "versionName":  "V0.689",
+    "sha256":  "a4fbfda977f8854693c86b6b4e79be2a9334df40e3c9720590b45e9391060e17"
 }
