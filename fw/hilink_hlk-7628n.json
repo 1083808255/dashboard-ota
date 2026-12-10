@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.690",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.690-squashfs-sysupgrade.bin",
+    "version":  "V0.691",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.691-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "1. 修复实时通联 GPS 坐标偶尔挂到别人头上的问题",
-    "versionName":  "V0.690",
-    "sha256":  "b0fd2a72e27e27cd10e238827f49c111de0b85a5eb439fb3cab6991c04eaf8a5"
+    "notes":  "修复仪表盘偶发白屏转圈、必须重启才能恢复的问题",
+    "versionName":  "V0.691",
+    "sha256":  "59b8d0a7c6dbbc0de5dbefa6c3643626e12072800760106fb581c27c8179ea6d"
 }
