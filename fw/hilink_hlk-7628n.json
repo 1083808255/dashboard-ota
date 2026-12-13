@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.693",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.693-squashfs-sysupgrade.bin",
+    "version":  "V0.694",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.694-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "修复 GPS 地址解析过慢导致的仪表盘卡顿\n时隙卡片不再显示「刚才」行",
-    "versionName":  "V0.693",
-    "sha256":  "48bf3e8b3cc8cedd77645ca5af65d1de119086b9b990b18b8bd3ad727e029766"
+    "notes":  "仪表盘通联信息不再延迟显示\n新呼号出现时页面不再卡顿",
+    "versionName":  "V0.694",
+    "sha256":  "79511945dee5b0e0998f8c1f252f8387567ec5dd0a198ff08caabc4826e84385"
 }
