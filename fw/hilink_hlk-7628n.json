@@ -1,10 +1,10 @@
 {
     "size":  10421029,
-    "version":  "V0.692",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.692-squashfs-sysupgrade.bin",
+    "version":  "V0.693",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw/7628-V0.693-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "修复仪表盘通联信息不自动刷新的问题\n修复时隙卡片偶尔不显示刚结束的短通话",
-    "versionName":  "V0.692",
-    "sha256":  "e8a0750e0c42d9babe34428ad0e1920e57c5d31cb8708391df404f3aaf33e2d2"
+    "notes":  "修复 GPS 地址解析过慢导致的仪表盘卡顿\n时隙卡片不再显示「刚才」行",
+    "versionName":  "V0.693",
+    "sha256":  "48bf3e8b3cc8cedd77645ca5af65d1de119086b9b990b18b8bd3ad727e029766"
 }
