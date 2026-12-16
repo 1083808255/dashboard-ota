@@ -96,10 +96,14 @@ norm7 "$SRC/global.csv" > "$SRC/global.7.csv"
 
 echo "== 合并中文库（46/86/454/455/100，优先级 BH4GYL > ESI > radiowo） =="
 # 注意：ESI 的 stripped.csv 现已包含全球条目，中文库必须按前缀过滤，不能整库并入
+# 必须按 RADIO_ID 数值升序输出：设备端（MMDVMHost / NextionDriver / 仪表盘）
+# 都对 ids-cn.csv 做二分查找，顺序不对会退化成线性扫描（单核上一次查询十几秒）。
+# 表头单独保留在最前面，sort 只处理数据行。
 {
 	echo "RADIO_ID,CALLSIGN,FIRST_NAME,LAST_NAME,CITY,STATE,COUNTRY"
 	cat "$SRC/bh4gyl.7.csv" "$SRC/esi.7.csv" "$SRC/radiowo.7.csv" \
-		| awk -F, '$1 ~ /^(46|86|454|455|100)/ && !seen[$1]++ { print }'
+		| awk -F, '$1 ~ /^(46|86|454|455|100)/ && !seen[$1]++ { print }' \
+		| LC_ALL=C sort -t, -k1,1n
 } > "$OUT/ids-cn.csv"
 
 echo "== 全球库（radioid 全量，原样 7 列） =="
@@ -109,7 +113,11 @@ echo "== 全球库（radioid 全量，原样 7 列） =="
 } > "$OUT/ids-world.csv"
 
 echo "== 全球 ID→呼号缓存（设备端直接查询） =="
-awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $1 "\t" $2 }' "$OUT/ids-world.csv" > "$OUT/dashboard_ids.cache"
+# 与中文库同理：设备端对 dashboard_ids.cache 也做二分，必须按 RADIO_ID 数值升序。
+# 上游 radioid 目前是升序的，但不能依赖它——源站换导出方式就会静默退化。
+# 默认分隔符把 TAB 当空白，-k1,1n 取第一字段数值排序即可。
+awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $1 "\t" $2 }' "$OUT/ids-world.csv" \
+	| LC_ALL=C sort -k1,1n > "$OUT/dashboard_ids.cache"
 
 # 呼号→ID 反查索引：设备端 idFor() 需要「呼号找 ID」，但 cache 是按 ID 排序的，
 # 呼号列完全乱序，只能整库 awk 扫描（7628 单核 10 秒，占满 CPU 且接口超时）。
@@ -119,6 +127,26 @@ awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $1 "\t" $2 }' "$OUT/ids-world.cs
 echo "== 呼号→ID 索引（按呼号排序，设备端二分） =="
 LC_ALL=C awk -F, 'NR > 1 && $1 != "" && $2 != "" { print $2 "\t" $1 }' "$OUT/ids-world.csv" \
 	| LC_ALL=C sort -t "$(printf '\t')" -k1,1 -k2,2n > "$OUT/dashboard_ids_by_call"
+
+# 有序性校验：设备端三个程序都对这两个库做二分查找，顺序错了不会报错、
+# 只会静默退化成线性扫描（查询从毫秒变成十几秒），必须在发布前拦住。
+# 只比较数据行的 RADIO_ID 是否升序：首列非纯数字的行（表头）自动跳过，
+# 不能写成 NR==1 无条件跳过——dashboard_ids.cache 没有表头，首行也是数据。
+check_sorted() {
+	local f=$1 sep=$2 bad
+	bad=$(awk -F"$sep" '
+		$1 !~ /^[0-9]+$/ { next }
+		prev != "" && $1 + 0 < prev { print NR ": " prev " -> " $1; exit }
+		{ prev = $1 + 0 }
+	' "$f")
+	if [ -n "$bad" ]; then
+		echo "$f 未按 RADIO_ID 升序：$bad" >&2
+		exit 1
+	fi
+	echo "有序性校验通过：$f"
+}
+check_sorted "$OUT/ids-cn.csv" ","
+check_sorted "$OUT/dashboard_ids.cache" "$(printf '\t')"
 
 # 数量校验：防止源站改版/返回错误页导致空库
 cn_lines=$(wc -l < "$OUT/ids-cn.csv")
