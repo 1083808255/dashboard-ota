@@ -4,6 +4,13 @@ on:
   schedule:
     - cron: '20 18 * * *'
   workflow_dispatch:
+  # 改了合并脚本就立即重建一次库：否则排序/格式修正要等到第二天定时任务才生效，
+  # 期间设备端拿到的还是旧库（本次 ids-cn.csv 未排序就是这个问题）。
+  # 只盯脚本自身，发布固件/清单的提交不会触发，不浪费 Actions 配额。
+  push:
+    paths:
+      - 'scripts/merge-ids.sh'
+      - '.github/workflows/ids-merge.yml'
 
 permissions:
   contents: write
