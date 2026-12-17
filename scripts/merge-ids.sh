@@ -106,10 +106,15 @@ echo "== 合并中文库（46/86/454/455/100，优先级 BH4GYL > ESI > radiowo�
 		| LC_ALL=C sort -t, -k1,1n
 } > "$OUT/ids-cn.csv"
 
-echo "== 全球库（radioid 全量，原样 7 列） =="
+echo "== 全球库（radioid 全量，7 列，按 RADIO_ID 升序） =="
+# 7628 也用这一份（替代原来的 dashboard_ids.cache）：设备端三程序都对它做二分查找，
+# 必须按 RADIO_ID 数值升序，否则会静默退化成线性扫描。上游 radioid 目前是升序的，
+# 但不能依赖它——源站换导出方式就会退化，所以这里强制重排。
 {
 	echo "RADIO_ID,CALLSIGN,FIRST_NAME,LAST_NAME,CITY,STATE,COUNTRY"
-	cat "$SRC/global.7.csv"
+	cat "$SRC/global.7.csv" \
+		| awk -F, '$1 ~ /^[0-9]+$/ && !seen[$1]++ { print }' \
+		| LC_ALL=C sort -t, -k1,1n
 } > "$OUT/ids-world.csv"
 
 echo "== 全球 ID→呼号缓存（设备端直接查询） =="
@@ -146,6 +151,7 @@ check_sorted() {
 	echo "有序性校验通过：$f"
 }
 check_sorted "$OUT/ids-cn.csv" ","
+check_sorted "$OUT/ids-world.csv" ","
 check_sorted "$OUT/dashboard_ids.cache" "$(printf '\t')"
 
 # 数量校验：防止源站改版/返回错误页导致空库
