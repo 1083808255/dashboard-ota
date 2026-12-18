@@ -4,7 +4,7 @@
     "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.05-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "HLK-7628N 鏁存満鍥轰欢 V1.05锛氫慨澶嶅睆骞曞瀷鍙疯幏鍙栦笌娉㈢壒鐜囪嚜鍔ㄦ帰娴嬶紝浼樺寲浠〃鐩樺睆骞曢€氫俊锛屼覆鍙ｅ睆椹卞姩闅?MMDVMHost 灞忓箷绔彛鑷姩鍚仠",
+    "notes":  "HLK-7628N 整机固件 V1.05：修复屏幕型号获取与波特率自动探测，优化仪表盘屏幕通信，串口屏驱动随 MMDVMHost 屏幕端口自动启停",
     "versionName":  "V1.05",
     "sha256":  "7c616864abb3478e80721dd82a8e437de4e5500016ac813aeb7db915f895baaa"
 }
