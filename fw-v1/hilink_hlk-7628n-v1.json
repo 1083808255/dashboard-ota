@@ -1,10 +1,10 @@
 {
-    "version":  "V1.02",
-    "versionName":  "V1.02",
+    "size":  10617637,
+    "version":  "V1.05",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.05-squashfs-sysupgrade.bin",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.02-squashfs-sysupgrade.bin",
-    "sha256":  "4a81e4edb1c17ce1e7fa18a49f93b7fe95cd9b85c3d39fe377cb3c626cf7b269",
-    "size":  10552101,
-    "notes":  "Fix HD44780 and OLED screen not lighting up\nUnify firmware and dashboard version to V1.02"
+    "notes":  "HLK-7628N 鏁存満鍥轰欢 V1.05锛氫慨澶嶅睆骞曞瀷鍙疯幏鍙栦笌娉㈢壒鐜囪嚜鍔ㄦ帰娴嬶紝浼樺寲浠〃鐩樺睆骞曢€氫俊锛屼覆鍙ｅ睆椹卞姩闅?MMDVMHost 灞忓箷绔彛鑷姩鍚仠",
+    "versionName":  "V1.05",
+    "sha256":  "7c616864abb3478e80721dd82a8e437de4e5500016ac813aeb7db915f895baaa"
 }
