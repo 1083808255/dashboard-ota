@@ -1,10 +1,10 @@
 {
-    "version":  "V1.08",
-    "versionName":  "V1.08",
+    "version":  "V1.09",
+    "versionName":  "V1.09",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.08-squashfs-sysupgrade.bin",
-    "sha256":  "7d75a560af851b1d713114d08af3e3faa82c1f6e050230aae6b546f3c35028dc",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.09-squashfs-sysupgrade.bin",
+    "sha256":  "1d26e7a4ea5660896211fd8c3ebdfe895dd7bed576e0c1f863088b19c7c5ff94",
     "size":  10617637,
-    "notes":  "HLK-7628N 整机固件 V1.08：修复重启后仪表盘读不到屏幕型号的问题；修复升级后 MMDVMHost / DMRGateway 无法启动、反复重启的问题"
+    "notes":  "HLK-7628N 整机固件 V1.09：修复 NextionDriver 启动即崩溃（checkDisplay 栈缓冲区越界覆盖栈保护 canary 导致 SIGSEGV 循环重启，屏幕型号空白）。修复后驱动开机常驻、自动识别屏幕 TJC4832K035 / FW 165，仪表盘屏幕型号与自动探测恢复正常。"
 }
