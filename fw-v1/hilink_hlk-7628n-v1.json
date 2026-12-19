@@ -1,10 +1,10 @@
 {
-    "version":  "V1.06",
-    "versionName":  "V1.06",
+    "version":  "V1.07",
+    "versionName":  "V1.07",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.06-squashfs-sysupgrade.bin",
-    "sha256":  "544ee3cbdb13d84a7bfe227bab350d8e729ee59e735cdc2de032a4c894511108",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.07-squashfs-sysupgrade.bin",
+    "sha256":  "f8bc9a8169e43b9f6be50379774c0a37a3013a50f717b00c3b4997fd7534b287",
     "size":  10617637,
-    "notes":  "HLK-7628N 整机固件 V1.06：日志改到 overlay 持久目录 /root/log/mmdvm（重启不再丢日志）；停/起 MMDVMHost 只动它自己，不再联动停止或重启 NextionDriver 与 DMRGateway"
+    "notes":  "HLK-7628N 整机固件 V1.07：日志目录回到 /var/log/mmdvm（tmpfs，重启即清空、不占 flash）；停/起 MMDVMHost 只动它自己，不联动停止或重启 NextionDriver 与 DMRGateway"
 }
