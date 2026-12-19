@@ -1,10 +1,10 @@
 {
-    "size":  10617637,
-    "version":  "V1.05",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.05-squashfs-sysupgrade.bin",
+    "version":  "V1.06",
+    "versionName":  "V1.06",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "notes":  "HLK-7628N 整机固件 V1.05：修复屏幕型号获取与波特率自动探测，优化仪表盘屏幕通信，串口屏驱动随 MMDVMHost 屏幕端口自动启停",
-    "versionName":  "V1.05",
-    "sha256":  "7c616864abb3478e80721dd82a8e437de4e5500016ac813aeb7db915f895baaa"
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.06-squashfs-sysupgrade.bin",
+    "sha256":  "544ee3cbdb13d84a7bfe227bab350d8e729ee59e735cdc2de032a4c894511108",
+    "size":  10617637,
+    "notes":  "HLK-7628N 鏁存満鍥轰欢 V1.06锛氭棩蹇楁敼鍒?overlay 鎸佷箙鐩綍 /root/log/mmdvm锛堥噸鍚笉鍐嶄涪鏃ュ織锛夛紱鍋?璧?MMDVMHost 鍙姩瀹冭嚜宸憋紝涓嶅啀鑱斿姩鍋滄鎴栭噸鍚?NextionDriver 涓?DMRGateway"
 }
