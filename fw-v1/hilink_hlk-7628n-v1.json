@@ -1,10 +1,10 @@
 {
-    "version":  "V1.07",
-    "versionName":  "V1.07",
+    "version":  "V1.08",
+    "versionName":  "V1.08",
     "board":  "hilink,hlk-7628n",
     "target":  "ramips/mt76x8",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.07-squashfs-sysupgrade.bin",
-    "sha256":  "f8bc9a8169e43b9f6be50379774c0a37a3013a50f717b00c3b4997fd7534b287",
+    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.08-squashfs-sysupgrade.bin",
+    "sha256":  "7d75a560af851b1d713114d08af3e3faa82c1f6e050230aae6b546f3c35028dc",
     "size":  10617637,
-    "notes":  "HLK-7628N 整机固件 V1.07：日志目录回到 /var/log/mmdvm（tmpfs，重启即清空、不占 flash）；停/起 MMDVMHost 只动它自己，不联动停止或重启 NextionDriver 与 DMRGateway"
+    "notes":  "HLK-7628N 整机固件 V1.08：修复重启后仪表盘读不到屏幕型号的问题；修复升级后 MMDVMHost / DMRGateway 无法启动、反复重启的问题"
 }
