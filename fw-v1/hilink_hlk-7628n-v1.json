@@ -1,10 +1,1 @@
-{
-    "version":  "V1.11",
-    "versionName":  "V1.11",
-    "board":  "hilink,hlk-7628n",
-    "target":  "ramips/mt76x8",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.11-squashfs-sysupgrade.bin",
-    "sha256":  "7060bda72c981abb858fbd4430df1b5b19e5e796c91e8f3dcb2b1c8da2c161d2",
-    "size":  10683173,
-    "notes":  "HLK-7628N 整机固件 V1.11：修复 4G 网络页状态信息缺失（串口波特率自适应 115200/9600/57600/38400、CSQ 解析去空格、运营商中文映射、busybox 启用 stty）；修复 gpio-init 引脚映射错位导致 STM32 被按在复位态、射频收发全无"
-}
+{"size":10683173,"version":"V1.12","url":"https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.12-squashfs-sysupgrade.bin","board":"hilink,hlk-7628n","target":"ramips/mt76x8","notes":"HLK-7628N 整机固件 V1.12：修复仪表盘 4G 开关不控制模块电源（开关现在真正给模块上电/断电并启停 AT 监视），4G 状态如实反映通电情况，断电时不再显示残留 IP，上电后页面自动刷新；修正双工板刷写引脚常量（BOOT0=480、NRST=481）","versionName":"V1.12","sha256":"3ee1e5aa3c86200ef3c7329de7a39bcbe5ded404583328556083a00f6e6faecd"}
