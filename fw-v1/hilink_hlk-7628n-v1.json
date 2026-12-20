@@ -1,10 +1,10 @@
 {
-    "version":  "V1.10",
-    "versionName":  "V1.10",
-    "board":  "hilink,hlk-7628n",
-    "target":  "ramips/mt76x8",
-    "url":  "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.10-squashfs-sysupgrade.bin",
-    "sha256":  "76e41e0c2fc88be1a40eea1cf95c96da9d6d967e330c5f60394da1867373ef1d",
-    "size":  10683173,
-    "notes":  "HLK-7628N 鏁存満鍥轰欢 V1.10锛氱郴缁熶俊鎭〉 CPU 鍗犵敤鏀逛负绾?30 绉掑钩婊戯紝涓嶅啀鐬棿璺冲埌 100%锛汵extionDriver 灞忓箷 t21 鍦ㄦ棤棰戠巼鎺ュ彛鏃舵樉绀?CPU 鍗犵敤鐜囷紙%锛夛紝涓嶅啀鏄剧ず闂彿"
+  "version": "V1.10",
+  "versionName": "V1.10",
+  "board": "hilink,hlk-7628n",
+  "target": "ramips/mt76x8",
+  "url": "https://ghproxy.net/https://raw.githubusercontent.com/1083808255/dashboard-ota/main/fw-v1/7628-v1-V1.10-squashfs-sysupgrade.bin",
+  "sha256": "76e41e0c2fc88be1a40eea1cf95c96da9d6d967e330c5f60394da1867373ef1d",
+  "size": 10683173,
+  "notes": "HLK-7628N 整机固件 V1.10：系统信息页 CPU 占用改为约 30 秒平滑，不再瞬间跳到 100%；NextionDriver 屏幕 t21 在无频率接口时显示 CPU 占用率（%），不再显示问号"
 }
